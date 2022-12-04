@@ -3,6 +3,7 @@ import auth from '../../firebase.init';
 import { useSignInWithGoogle, useSignInWithGithub, useSignInWithEmailAndPassword } from 'react-firebase-hooks/auth';
 import { useForm } from "react-hook-form";
 import Loading from '../Shared/Loading';
+import { Link } from 'react-router-dom';
 
 const Login = () => {
     const [signInWithGoogle, gUser, gLoading, gError] = useSignInWithGoogle(auth);
@@ -86,6 +87,7 @@ const Login = () => {
                         </div>
                         {signInError}
                         <input className='btn w-full max-w-xs text-white' type="submit" value="Login" />
+                        <p><small>add a doctor portals <Link className='text-primary' to='/signup'>Create an account</Link></small> </p>
                     </form>
                     <div className="divider">OR</div>
                     <button onClick={() => signInWithGoogle()}
